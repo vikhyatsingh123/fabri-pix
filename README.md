@@ -2,15 +2,8 @@
 
 # FabriPix: React image editor component
 
-**Crop, rotate, filter, redact and annotate images in your React app.**<br />
-A free, open source image editor built on [Fabric.js](https://fabricjs.com/), where every tool, label, icon, color and
-layout is configurable.
-
-[![npm version](https://img.shields.io/npm/v/fabri-pix.svg?style=flat)](https://www.npmjs.com/package/fabri-pix)
-[![npm downloads](https://img.shields.io/npm/dm/fabri-pix.svg?style=flat)](https://www.npmjs.com/package/fabri-pix)
-[![TypeScript](https://img.shields.io/badge/types-TypeScript-3178c6.svg?style=flat)](https://www.npmjs.com/package/fabri-pix)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GitHub stars](https://img.shields.io/github/stars/vikhyatsingh123/fabri-pix?style=flat)](https://github.com/vikhyatsingh123/fabri-pix)
+**Crop, rotate, filter, redact and annotate images in your React app.**<br /> A free, open source image editor built on
+[Fabric.js](https://fabricjs.com/), where every tool, label, icon, color and layout is configurable.
 
 [**Live demo**](https://fabri-pix.vercel.app) · [**Documentation**](https://fabri-pix.vercel.app/docs) ·
 [**API**](https://fabri-pix.vercel.app/docs/api/props) ·
@@ -19,13 +12,6 @@ layout is configurable.
 <img src="./example/public/demo.gif" alt="FabriPix React image editor: numbering a step, drawing an arrow, redacting a part, applying a filter and cropping to a square" width="820" />
 
 </div>
-
-```tsx
-import { ImageEditor } from 'fabri-pix';
-import 'fabri-pix/dist/fabri-pix.css';
-
-<ImageEditor src={imageUrl} onSave={({ blob, json }) => upload(blob, json)} />;
-```
 
 ---
 
@@ -41,8 +27,8 @@ import 'fabri-pix/dist/fabri-pix.css';
 -   **Works on phones.** Pinch to zoom, two-finger pan, double tap, and a compact layout for narrow screens.
 -   **TypeScript first** with complete types, and MIT licensed.
 
-Looking for a React-first **alternative to tui-image-editor**, or an image editor with more control than a
-cropper? See the [introduction](https://fabri-pix.vercel.app/docs) and the [live demo](https://fabri-pix.vercel.app).
+Looking for a React-first **alternative to tui-image-editor**, or an image editor with more control than a cropper? See
+the [introduction](https://fabri-pix.vercel.app/docs) and the [live demo](https://fabri-pix.vercel.app).
 
 **Use cases:** screenshot markup for bug reports and support tickets · blurring personal data before upload · product
 and profile photo editing · annotating images in documentation, LMS or CMS tools · image review and feedback flows.
@@ -58,12 +44,13 @@ and profile photo editing · annotating images in documentation, LMS or CMS tool
     keeping the aspect ratio)
 -   🔒 **Redact** (blur) sensitive parts, 🔍 **Zoom** and ✋ **Pan**
 -   📱 **Touch and mobile**: pinch to zoom, two-finger pan, double tap, and a compact layout for narrow editors
--   ⌨️ **Keyboard shortcuts**, 📋 **copy / cut / paste / duplicate** (also images from the clipboard), 🗂️ **layer order**
+-   ⌨️ **Keyboard shortcuts**, 📋 **copy / cut / paste / duplicate** (also images from the clipboard), 🗂️ **layer
+    order**
 -   🖌️ **Object styles**: opacity, shadow, dashed strokes, rounded corners
 -   ↩️ **Undo / Redo** with an 🕒 **edit history** panel
--   🔢 **Steps**, 🧩 **Shapes** (rectangle, circle, triangle, arrow, star), 🗨️ **Callouts**, ⭐ **Icons**,
-    📝 **Text** (bold, italic, underline, strikethrough, fonts), 😄 **Emoji**, 🖼️ **Images**, ✏️ **Free drawing**,
-    📏 **Lines**, 🎯 **Arrows**, ➰ **Paths**
+-   🔢 **Steps**, 🧩 **Shapes** (rectangle, circle, triangle, arrow, star), 🗨️ **Callouts**, ⭐ **Icons**, 📝 **Text**
+    (bold, italic, underline, strikethrough, fonts), 😄 **Emoji**, 🖼️ **Images**, ✏️ **Free drawing**, 📏 **Lines**, 🎯
+    **Arrows**, ➰ **Paths**
 -   💾 **Export** as PNG / JPEG / WebP at the original resolution, 📄 **save and restore** the editing state as JSON
 -   🎛️ **Fully configurable**: tools, defaults, labels (i18n), icons, theme, class names, layout, components
 -   🧱 **Composable**: every part of the UI is exported, build your own layout with hooks
@@ -94,10 +81,7 @@ export default function App() {
 	return (
 		// the editor fills its parent, so give the parent a size
 		<div style={{ height: '80vh' }}>
-			<ImageEditor
-				src='https://your-image-url.com/sample.png'
-				onSave={({ blob, json }) => upload(blob, json)}
-			/>
+			<ImageEditor src='https://your-image-url.com/sample.png' onSave={({ blob, json }) => upload(blob, json)} />
 		</div>
 	);
 }
@@ -111,46 +95,46 @@ export default function App() {
 
 ### Editor
 
-| Prop                | Type                                        | Description                                                                                             |
-| ------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `src`               | `string \| Blob`                            | Image to edit. Changing it loads the new image.                                                         |
-| `initialState`      | `object \| string`                          | JSON from `onSave` / `editor.toJSON()` to continue editing                                              |
-| `crossOrigin`       | `'anonymous' \| 'use-credentials' \| null`  | Used to load `src` (default `'anonymous'`)                                                              |
-| `tools`             | `(string \| ToolDefinition)[]`              | Tools to show (default: all). Custom tool definitions are added, same id replaces a built-in tool       |
-| `menus`             | `MenuDefinition[]`                          | Menus (tabs) and the tools in each (default: Annotate, Crop, Rotate, Resize, Adjust, Filter, Redact)                                  |
-| `defaults`          | `Record<toolId, options>`                   | Default options per tool, e.g. `{ text: { fontSize: 32 } }`                                             |
-| `shapes`            | `ShapeDefinition[]`                         | Additional / replacement object definitions (restore, delete, history behaviour)                       |
-| `filters`           | `FilterDefinition[]`                        | Additional / replacement filters of the Filter menu                                                     |
-| `exportOptions`     | `{ format, quality, multiplier, maxPixels }` | Image export settings (default: PNG at the original resolution)                                         |
-| `historyLimit`      | `number`                                    | Maximum undo steps (default `50`)                                                                       |
-| `keyboardShortcuts` | `boolean \| Partial<Record<EditorShortcut, string[] \| null>>` | Keyboard shortcuts, see [Keyboard shortcuts](#-keyboard-shortcuts) (default: on) |
-| `gestures`          | `boolean`                                   | Pinch zoom, two-finger pan, ⌘/Ctrl + wheel zoom, wheel pan, see [Phones and tablets](#-phones-tablets-and-gestures) (default: on) |
-| `onSave`            | `({ blob, json }) => void`                  | Called by the Save button. Without it the image is downloaded                                           |
-| `onCancel`          | `() => void`                                | Shows a Cancel button                                                                                   |
-| `onExportJson`      | `(json) => void`                            | Called by the Export JSON button. Without it the JSON is downloaded                                     |
-| `onChange`          | `(json) => void`                            | Called after every change (new history entry, undo, redo)                                               |
-| `onReady`           | `(editor) => void`                          | The image is loaded, `editor.canvas` is the Fabric.js canvas                                            |
-| `onToolChange`      | `(toolId \| null) => void`                  | The active tool changed                                                                                 |
-| `onSelectionChange` | `(objects) => void`                         | The selection changed                                                                                   |
-| `onError`           | `(error) => void`                           | Loading or exporting failed                                                                             |
+| Prop                | Type                                                           | Description                                                                                                                       |
+| ------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `src`               | `string \| Blob`                                               | Image to edit. Changing it loads the new image.                                                                                   |
+| `initialState`      | `object \| string`                                             | JSON from `onSave` / `editor.toJSON()` to continue editing                                                                        |
+| `crossOrigin`       | `'anonymous' \| 'use-credentials' \| null`                     | Used to load `src` (default `'anonymous'`)                                                                                        |
+| `tools`             | `(string \| ToolDefinition)[]`                                 | Tools to show (default: all). Custom tool definitions are added, same id replaces a built-in tool                                 |
+| `menus`             | `MenuDefinition[]`                                             | Menus (tabs) and the tools in each (default: Annotate, Crop, Rotate, Resize, Adjust, Filter, Redact)                              |
+| `defaults`          | `Record<toolId, options>`                                      | Default options per tool, e.g. `{ text: { fontSize: 32 } }`                                                                       |
+| `shapes`            | `ShapeDefinition[]`                                            | Additional / replacement object definitions (restore, delete, history behaviour)                                                  |
+| `filters`           | `FilterDefinition[]`                                           | Additional / replacement filters of the Filter menu                                                                               |
+| `exportOptions`     | `{ format, quality, multiplier, maxPixels }`                   | Image export settings (default: PNG at the original resolution)                                                                   |
+| `historyLimit`      | `number`                                                       | Maximum undo steps (default `50`)                                                                                                 |
+| `keyboardShortcuts` | `boolean \| Partial<Record<EditorShortcut, string[] \| null>>` | Keyboard shortcuts, see [Keyboard shortcuts](#-keyboard-shortcuts) (default: on)                                                  |
+| `gestures`          | `boolean`                                                      | Pinch zoom, two-finger pan, ⌘/Ctrl + wheel zoom, wheel pan, see [Phones and tablets](#-phones-tablets-and-gestures) (default: on) |
+| `onSave`            | `({ blob, json }) => void`                                     | Called by the Save button. Without it the image is downloaded                                                                     |
+| `onCancel`          | `() => void`                                                   | Shows a Cancel button                                                                                                             |
+| `onExportJson`      | `(json) => void`                                               | Called by the Export JSON button. Without it the JSON is downloaded                                                               |
+| `onChange`          | `(json) => void`                                               | Called after every change (new history entry, undo, redo)                                                                         |
+| `onReady`           | `(editor) => void`                                             | The image is loaded, `editor.canvas` is the Fabric.js canvas                                                                      |
+| `onToolChange`      | `(toolId \| null) => void`                                     | The active tool changed                                                                                                           |
+| `onSelectionChange` | `(objects) => void`                                            | The selection changed                                                                                                             |
+| `onError`           | `(error) => void`                                              | Loading or exporting failed                                                                                                       |
 
 ### UI
 
-| Prop         | Type                                          | Description                                                                              |
-| ------------ | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `width`, `height` | `number \| string`                       | Size of the editor (default `100%` of the parent)                                        |
-| `className`, `style` | —                                      | Applied to the root element                                                              |
-| `actions`    | `('load' \| 'deleteAll' \| 'reset' \| 'cancel' \| 'exportJson' \| 'save')[]` | Buttons of the actions bar and their order (default `['reset', 'save']`). `load` opens another image, `deleteAll` removes the annotations, `reset` also the crop, rotation and filters |
-| `layout`     | `EditorLayout`                                | Where the menu, header, toolbar, options panel and actions are placed                    |
-| `labels`     | `Partial<EditorLabels>`                       | Texts of the UI, plus `labels.tools` / `labels.menus` keyed by id (i18n)                 |
-| `icons`      | `Partial<EditorIcons>`                        | Icons of the UI, plus `icons.tools` / `icons.menus` keyed by id                          |
-| `theme`      | `EditorTheme`                                 | Colors, radius and font (sets the CSS variables)                                         |
-| `classNames` | `Partial<Record<EditorSlot, string>>`         | Extra class name per part (`root`, `toolbar`, `button`, `toolButton`, `stage`...)        |
-| `styles`     | `Partial<Record<EditorSlot, CSSProperties>>`  | Inline styles per part                                                                   |
-| `unstyled`   | `boolean`                                     | Drop all default colors, borders and spacing (keeps the layout)                          |
-| `components` | `Partial<EditorComponents>`                   | Replace the `Button`, `ColorPicker`, `NumberInput`, `Slider`, `Select` or whole layout parts |
-| `objectControls` | `ObjectControl[]`                         | Controls shown for selected objects: `opacity`, `shadow`, `dashed`, `cornerRadius`, `layers`, `duplicate`, `delete` (default: all) |
-| `children`   | `ReactNode`                                   | Replaces the default layout (see [Custom layout](#-custom-layout))                       |
+| Prop                 | Type                                                                         | Description                                                                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `width`, `height`    | `number \| string`                                                           | Size of the editor (default `100%` of the parent)                                                                                                                                      |
+| `className`, `style` | —                                                                            | Applied to the root element                                                                                                                                                            |
+| `actions`            | `('load' \| 'deleteAll' \| 'reset' \| 'cancel' \| 'exportJson' \| 'save')[]` | Buttons of the actions bar and their order (default `['reset', 'save']`). `load` opens another image, `deleteAll` removes the annotations, `reset` also the crop, rotation and filters |
+| `layout`             | `EditorLayout`                                                               | Where the menu, header, toolbar, options panel and actions are placed                                                                                                                  |
+| `labels`             | `Partial<EditorLabels>`                                                      | Texts of the UI, plus `labels.tools` / `labels.menus` keyed by id (i18n)                                                                                                               |
+| `icons`              | `Partial<EditorIcons>`                                                       | Icons of the UI, plus `icons.tools` / `icons.menus` keyed by id                                                                                                                        |
+| `theme`              | `EditorTheme`                                                                | Colors, radius and font (sets the CSS variables)                                                                                                                                       |
+| `classNames`         | `Partial<Record<EditorSlot, string>>`                                        | Extra class name per part (`root`, `toolbar`, `button`, `toolButton`, `stage`...)                                                                                                      |
+| `styles`             | `Partial<Record<EditorSlot, CSSProperties>>`                                 | Inline styles per part                                                                                                                                                                 |
+| `unstyled`           | `boolean`                                                                    | Drop all default colors, borders and spacing (keeps the layout)                                                                                                                        |
+| `components`         | `Partial<EditorComponents>`                                                  | Replace the `Button`, `ColorPicker`, `NumberInput`, `Slider`, `Select` or whole layout parts                                                                                           |
+| `objectControls`     | `ObjectControl[]`                                                            | Controls shown for selected objects: `opacity`, `shadow`, `dashed`, `cornerRadius`, `layers`, `duplicate`, `delete` (default: all)                                                     |
+| `children`           | `ReactNode`                                                                  | Replaces the default layout (see [Custom layout](#-custom-layout))                                                                                                                     |
 
 ---
 
@@ -164,8 +148,7 @@ export default function App() {
 
 Built-in tool ids: `steps`, `rectangle`, `circle`, `triangle`, `arrowShape`, `star`, `comment`, `image`, `icon`,
 `emoji`, `text`, `draw`, `line`, `arrow`, `path`, `crop`, `transform` (rotate & flip), `resize`, `adjust`, `filter`,
-`redact`. Menus without any visible tool are hidden, and so is the menu bar when only one menu is
-left.
+`redact`. Menus without any visible tool are hidden, and so is the menu bar when only one menu is left.
 
 Arrange tools and menus yourself with `menus` (a group is shown as a dropdown):
 
@@ -173,7 +156,11 @@ Arrange tools and menus yourself with `menus` (a group is shown as a dropdown):
 <ImageEditor
 	src={url}
 	menus={[
-		{ id: 'draw', label: 'Draw', tools: ['text', 'draw', { id: 'shapes', label: 'Shapes', tools: ['rectangle', 'circle'] }] },
+		{
+			id: 'draw',
+			label: 'Draw',
+			tools: ['text', 'draw', { id: 'shapes', label: 'Shapes', tools: ['rectangle', 'circle'] }],
+		},
 		{ id: 'crop', label: 'Crop', tools: ['crop'], defaultTool: 'crop' },
 	]}
 />
@@ -208,8 +195,8 @@ import { defaultIconLibrary } from 'fabri-pix';
 ```
 
 Filters are definitions too (`group: 'adjust'` shows a filter as a slider in the Adjust menu, removed again at its
-`neutral` value). Add your own (any [Fabric.js filter](http://fabricjs.com/image-filters)) or replace a
-built-in one with the same id:
+`neutral` value). Add your own (any [Fabric.js filter](http://fabricjs.com/image-filters)) or replace a built-in one
+with the same id:
 
 ```tsx
 import { filters } from 'fabric';
@@ -302,13 +289,13 @@ Layout parts can be replaced or hidden the same way: `components={{ Header: MyHe
 
 Every tool works with a finger, pen, mouse or trackpad, nothing has to be configured:
 
-| Input                                   | Does                                                          |
-| --------------------------------------- | ------------------------------------------------------------- |
-| One finger                              | Uses the active tool, like the mouse                          |
-| Two fingers                             | Pinch to zoom (1× – 4×), move to pan the zoomed-in view       |
-| Double tap                              | Double click: edit a text, step or callout, finish a path     |
-| ⌘/Ctrl + scroll, trackpad pinch         | Zoom around the pointer                                       |
-| Scroll while zoomed in                  | Pan                                                           |
+| Input                           | Does                                                      |
+| ------------------------------- | --------------------------------------------------------- |
+| One finger                      | Uses the active tool, like the mouse                      |
+| Two fingers                     | Pinch to zoom (1× – 4×), move to pan the zoomed-in view   |
+| Double tap                      | Double click: edit a text, step or callout, finish a path |
+| ⌘/Ctrl + scroll, trackpad pinch | Zoom around the pointer                                   |
+| Scroll while zoomed in          | Pan                                                       |
 
 Turn the pinch / pan / wheel gestures off with `gestures={false}`. From code: `editor.setZoom(zoom, { x, y })` zooms
 around a point, `editor.panBy(dx, dy)` moves the view.
@@ -321,16 +308,16 @@ above the image and every bar becomes one row that scrolls sideways. Change it w
 
 ## ⌨️ Keyboard shortcuts
 
-| Action                                    | Default                 |
-| ----------------------------------------- | ----------------------- |
-| `undo` / `redo`                           | ⌘Z / ⇧⌘Z, ⌘Y            |
-| `delete`                                  | Delete, Backspace       |
-| `copy` / `cut` / `paste`                  | ⌘C / ⌘X / ⌘V            |
-| `duplicate`                               | ⌘D                      |
-| `selectAll` / `deselect`                  | ⌘A / Escape             |
+| Action                                               | Default                |
+| ---------------------------------------------------- | ---------------------- |
+| `undo` / `redo`                                      | ⌘Z / ⇧⌘Z, ⌘Y           |
+| `delete`                                             | Delete, Backspace      |
+| `copy` / `cut` / `paste`                             | ⌘C / ⌘X / ⌘V           |
+| `duplicate`                                          | ⌘D                     |
+| `selectAll` / `deselect`                             | ⌘A / Escape            |
 | `nudgeLeft` / `nudgeRight` / `nudgeUp` / `nudgeDown` | Arrow keys (⇧ = 10 px) |
-| `bringForward` / `sendBackward`           | ⌘] / ⌘[                 |
-| `bringToFront` / `sendToBack`             | ⇧⌘] / ⇧⌘[               |
+| `bringForward` / `sendBackward`                      | ⌘] / ⌘[                |
+| `bringToFront` / `sendToBack`                        | ⇧⌘] / ⇧⌘[              |
 
 ⌘ is Ctrl on Windows and Linux. Shortcuts only apply to the editor the user worked with last and never while typing.
 Pasting an image copied in another application (e.g. a screenshot) adds it to the photo.
@@ -370,21 +357,21 @@ editor.current.on('change', ({ json }) => autosave(json));
 editor.current.canvas; // the Fabric.js canvas for anything else
 ```
 
-| Method                                                    | Description                                         |
-| --------------------------------------------------------- | --------------------------------------------------- |
-| `setActiveTool(id \| null)`, `toggleTool(id)`, `setMenu(id)` | Tools and menus                                   |
-| `undo()`, `redo()`, `goToHistory(index)`, `canUndo()`, `canRedo()` | History                                     |
-| `zoomIn()`, `zoomOut()`, `setZoom(zoom, point?)`, `panBy(dx, dy)`, `fitToView()`, `setPanning(on)` | View |
-| `addShape(type, data)`, `addImage(src)`, `updateObject(object, props)`, `deleteObject(object)`, `deleteSelection()`, `clearAnnotations()`, `reset()` | Objects |
-| `rotateImage(degrees)`, `setImageRotation(degrees)`, `flipImage('horizontal' \| 'vertical')`, `getImageRotation()`, `getImageFlip()` | Rotate / flip the photo (annotations follow) |
-| `setImageFilter(id, options \| null)`, `getImageFilters()`, `clearImageFilters({ group? })` | Filters and adjustments |
-| `setOutputSize({ width, height }, { keepAspect })`, `setOutputScale(x, y?)`, `getOutputSize()`, `getNaturalSize()` | Size of the exported image |
-| `copySelection()`, `cutSelection()`, `paste()`, `duplicateSelection()`, `selectAll()`, `deselect()`, `nudgeSelection(dx, dy)` | Selection and clipboard |
-| `arrangeSelection('forward' \| 'backward' \| 'front' \| 'back')`, `canArrangeSelection(direction)` | Layer order |
-| `setObjectStyle(objects, { opacity, shadow, dashed, cornerRadius })`, `getObjectStyle(object)` | Object styles |
-| `exportImage(options)`, `save()`, `toJSON()`, `loadState(json)`, `setSource(src, state?)` | Import / export |
-| `getState()`, `subscribe(listener)`, `on(event, listener)` | State and events                                   |
-| `getToolOptions(id)`, `setToolOptions(id, options)`       | Tool options                                        |
+| Method                                                                                                                                               | Description                                  |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `setActiveTool(id \| null)`, `toggleTool(id)`, `setMenu(id)`                                                                                         | Tools and menus                              |
+| `undo()`, `redo()`, `goToHistory(index)`, `canUndo()`, `canRedo()`                                                                                   | History                                      |
+| `zoomIn()`, `zoomOut()`, `setZoom(zoom, point?)`, `panBy(dx, dy)`, `fitToView()`, `setPanning(on)`                                                   | View                                         |
+| `addShape(type, data)`, `addImage(src)`, `updateObject(object, props)`, `deleteObject(object)`, `deleteSelection()`, `clearAnnotations()`, `reset()` | Objects                                      |
+| `rotateImage(degrees)`, `setImageRotation(degrees)`, `flipImage('horizontal' \| 'vertical')`, `getImageRotation()`, `getImageFlip()`                 | Rotate / flip the photo (annotations follow) |
+| `setImageFilter(id, options \| null)`, `getImageFilters()`, `clearImageFilters({ group? })`                                                          | Filters and adjustments                      |
+| `setOutputSize({ width, height }, { keepAspect })`, `setOutputScale(x, y?)`, `getOutputSize()`, `getNaturalSize()`                                   | Size of the exported image                   |
+| `copySelection()`, `cutSelection()`, `paste()`, `duplicateSelection()`, `selectAll()`, `deselect()`, `nudgeSelection(dx, dy)`                        | Selection and clipboard                      |
+| `arrangeSelection('forward' \| 'backward' \| 'front' \| 'back')`, `canArrangeSelection(direction)`                                                   | Layer order                                  |
+| `setObjectStyle(objects, { opacity, shadow, dashed, cornerRadius })`, `getObjectStyle(object)`                                                       | Object styles                                |
+| `exportImage(options)`, `save()`, `toJSON()`, `loadState(json)`, `setSource(src, state?)`                                                            | Import / export                              |
+| `getState()`, `subscribe(listener)`, `on(event, listener)`                                                                                           | State and events                             |
+| `getToolOptions(id)`, `setToolOptions(id, options)`                                                                                                  | Tool options                                 |
 
 ---
 
@@ -459,7 +446,14 @@ const highlightTool: ToolDefinition<{ color: string }> = {
 		context.on('mouse:down', (event) => {
 			if (context.canvas.findTarget(event.e)) return;
 			const { x, y } = context.canvas.getScenePoint(event.e);
-			const rect = new Rect({ left: x, top: y, width: 160, height: 24, fill: context.options.color, opacity: 0.4 });
+			const rect = new Rect({
+				left: x,
+				top: y,
+				width: 160,
+				height: 24,
+				fill: context.options.color,
+				opacity: 0.4,
+			});
 			rect.set({ shapeType: 'highlight', id: crypto.randomUUID() });
 			context.canvas.add(rect); // recorded in the history automatically
 		});
@@ -492,7 +486,8 @@ const highlightTool: ToolDefinition<{ color: string }> = {
 
 -   **Live demo**: [fabri-pix.vercel.app](https://fabri-pix.vercel.app)
 -   **Documentation**: [fabri-pix.vercel.app/docs](https://fabri-pix.vercel.app/docs)
--   **Starter project**: [starter/](./starter) ([open in StackBlitz](https://stackblitz.com/github/vikhyatsingh123/fabri-pix/tree/main/starter?file=src%2FApp.tsx))
+-   **Starter project**: [starter/](./starter)
+    ([open in StackBlitz](https://stackblitz.com/github/vikhyatsingh123/fabri-pix/tree/main/starter?file=src%2FApp.tsx))
 -   **npm**: [npmjs.com/package/fabri-pix](https://www.npmjs.com/package/fabri-pix)
 -   **GitHub**: [github.com/vikhyatsingh123/fabri-pix](https://github.com/vikhyatsingh123/fabri-pix)
 -   **Changelog**: [RELEASE_NOTES.md](./RELEASE_NOTES.md) · **Upgrading from 2.x**: [MIGRATION.md](./MIGRATION.md)

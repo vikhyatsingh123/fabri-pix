@@ -1,6 +1,6 @@
 {
 	"name": "fabri-pix",
-	"version": "3.2.3",
+	"version": "3.2.4",
 	"description": "Customizable React image editor component built on Fabric.js: crop, rotate, resize, filters, blur/redact, annotate with arrows, shapes, text, steps and drawing. TypeScript, touch support, export to PNG/JPEG/WebP.",
 	"type": "module",
 	"types": "dist/index.d.ts",
